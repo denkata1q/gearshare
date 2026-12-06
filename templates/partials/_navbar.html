@@ -15,6 +15,20 @@
                     <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
                        href="{% url 'home' %}">Home</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'item-list' %}active{% endif %}"
+                       href="{% url 'item-list' %}">Browse tools</a>
+                </li>
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'my-items' %}active{% endif %}"
+                           href="{% url 'my-items' %}">My tools</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'item-create' %}active{% endif %}"
+                           href="{% url 'item-create' %}"><i class="bi bi-plus-circle"></i> Add a tool</a>
+                    </li>
+                {% endif %}
             </ul>
 
             <ul class="navbar-nav">

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}My tools{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0"><i class="bi bi-box-seam"></i> My tools</h1>
+        <a href="{% url 'item-create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add a tool</a>
+    </div>
+
+    {% if items %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th class="d-none d-md-table-cell">Category</th>
+                    <th>Status</th>
+                    <th class="d-none d-md-table-cell">Added</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></td>
+                        <td class="d-none d-md-table-cell">{{ item.category.name }}</td>
+                        <td>
+                            {% if item.is_available %}
+                                <span class="badge text-bg-success">Available</span>
+                            {% else %}
+                                <span class="badge text-bg-secondary">Unavailable</span>
+                            {% endif %}
+                        </td>
+                        <td class="d-none d-md-table-cell">{{ item.created_at|date:"d M Y" }}</td>
+                        <td class="text-end text-nowrap">
+                            <a href="{% url 'item-edit' item.pk %}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-pencil"></i><span class="d-none d-sm-inline"> Edit</span>
+                            </a>
+                            <a href="{% url 'item-delete' item.pk %}" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i><span class="d-none d-sm-inline"> Delete</span>
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% include 'partials/_pagination.html' %}
+    {% else %}
+        <div class="text-center text-muted py-5">
+            <i class="bi bi-box display-4 d-block mb-2"></i>
+            You haven't listed any tools yet.
+            <a href="{% url 'item-create' %}">Add your first one</a>.
+        </div>
+    {% endif %}
+{% endblock %}

@@ -5,7 +5,7 @@ from django.db.models import DecimalField
 from common.models import TimeStampedModel
 from django.conf import settings
 from django.core.validators import MinLengthValidator, MinValueValidator
-
+from django.urls import reverse
 from catalog.validators import validate_image_size
 
 
@@ -66,3 +66,6 @@ class Item(TimeStampedModel):
 
     def __str__(self):
         return self.title
+
+    def get_absolute_url(self):
+        return reverse('item-detail', kwargs={'pk': self.pk})
