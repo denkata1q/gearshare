@@ -29,6 +29,10 @@ ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost', cast=Csv(
 
 # Application definition
 AUTH_USER_MODEL = 'accounts.AppUser'
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'home'
+
 DJANGO_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',

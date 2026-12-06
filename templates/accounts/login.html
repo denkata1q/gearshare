@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Log in{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h3 mb-3 text-center"><i class="bi bi-box-arrow-in-right"></i> Log in</h1>
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <input type="hidden" name="next" value="{{ next }}">
+                        <button type="submit" class="btn btn-primary w-100">Log in</button>
+                    </form>
+
+                    <p class="text-center mt-3 mb-0 small">
+                        New here? <a href="{% url 'register' %}">Create an account</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
