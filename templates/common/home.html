@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <div class="p-5 mb-4 bg-light rounded-3 text-center">
+        <h1 class="display-5 fw-bold"><i class="bi bi-tools"></i> GearShare</h1>
+        <p class="lead">Borrow drills, ladders and tents from people in your neighbourhood instead of buying them.</p>
+        {% if user.is_authenticated %}
+            <p>Welcome back, <strong>{{ user.username }}</strong>!</p>
+        {% endif %}
+    </div>
+{% endblock %}
