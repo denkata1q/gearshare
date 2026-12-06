@@ -1,12 +1,18 @@
+
+
 from django.db import models
 from django.db.models import DecimalField
 from common.models import TimeStampedModel
 from django.conf import settings
+from django.core.validators import MinLengthValidator, MinValueValidator
+
+from catalog.validators import validate_image_size
 
 
 # Create your models here.
 class Category(models.Model):
-    name = models.CharField(max_length=50, unique=True)
+    name = models.CharField(max_length=50, unique=True,
+                            validators=[MinLengthValidator(2)])
     slug = models.SlugField(unique=True)
     description = models.TextField(max_length=500, blank=True)
 
@@ -32,7 +38,8 @@ class Tag(models.Model):
 
 
 class Item(TimeStampedModel):
-    title = models.CharField(max_length=100)
+    title = models.CharField(max_length=100,
+        validators=[MinLengthValidator(3,'Title must be at least 3 characters long.')])
     description = models.TextField()
     condition = models.CharField(
         max_length=10,
@@ -42,8 +49,10 @@ class Item(TimeStampedModel):
             ('used', 'Used'),
             ('worn', 'Worn'),
         ])
-    deposit = DecimalField(max_digits=7, decimal_places=2)
-    image = models.ImageField(upload_to='items/', blank=True)
+    deposit = models.DecimalField(max_digits=7, decimal_places=2,
+                           validators=[MinValueValidator(0,'Deposit cannot be negative.')],)
+    image = models.ImageField(upload_to='items/', blank=True,
+                              validators=[validate_image_size],)
     is_available = models.BooleanField(default=True)
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='items')
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name='items')

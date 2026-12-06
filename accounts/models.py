@@ -1,13 +1,17 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from django.core.validators import RegexValidator
 
 from common.models import TimeStampedModel
 
 
 # Create your models here.
 class AppUser(AbstractUser):
-    email = models.EmailField(unique=True)
-    phone_number = models.CharField(max_length=20, blank=True)
+    email = models.EmailField(unique=True,
+                              error_messages={'unique': 'A user with that email already exists.'}, )
+    phone_number = models.CharField(max_length=20, blank=True,
+                                    validators=[
+                                        RegexValidator(regex=r'^\+?1?\d{7,15}$', message='Enter a valid phone number')])
 
     class Meta:
         ordering = ('username',)
@@ -24,10 +28,10 @@ class Profile(TimeStampedModel):
     city = models.CharField(max_length=50, blank=True)
     avatar = models.ImageField(upload_to='avatars/', blank=True)
 
-    def __str__(self):
-        return self.user.username
-
     class Meta:
         ordering = ['-created_at', ]
         verbose_name = 'profile'
         verbose_name_plural = 'profiles'
+
+    def __str__(self):
+        return self.user.username
