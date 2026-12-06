@@ -1,7 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.core.validators import RegexValidator
-
+from catalog.validators import validate_image_size
 from common.models import TimeStampedModel
 
 
@@ -26,7 +26,7 @@ class Profile(TimeStampedModel):
     user = models.OneToOneField(AppUser, on_delete=models.CASCADE, related_name='profile')
     bio = models.TextField(max_length=500, blank=True)
     city = models.CharField(max_length=50, blank=True)
-    avatar = models.ImageField(upload_to='avatars/', blank=True)
+    avatar = models.ImageField(upload_to='avatars/', blank=True,validators=[validate_image_size])
 
     class Meta:
         ordering = ['-created_at', ]

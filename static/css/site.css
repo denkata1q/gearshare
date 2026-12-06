@@ -6,3 +6,9 @@
 .navbar-brand i {
     color: #ffc107;
 }
+
+.profile-avatar {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+}
