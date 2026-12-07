@@ -12,6 +12,11 @@ class AppUser(AbstractUser):
     phone_number = models.CharField(max_length=20, blank=True,
                                     validators=[
                                         RegexValidator(regex=r'^\+?1?\d{7,15}$', message='Enter a valid phone number')])
+    favourites = models.ManyToManyField(
+        'catalog.Item',
+        related_name='favourited_by',
+        blank=True,
+    )
 
     class Meta:
         ordering = ('username',)

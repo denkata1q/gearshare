@@ -1,3 +1,4 @@
+{% load common_tags %}
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
         <a class="navbar-brand fw-bold" href="{% url 'home' %}">
@@ -58,6 +59,13 @@
                             <li>
                                 <a class="dropdown-item" href="{% url 'incoming-loans' %}">
                                     <i class="bi bi-inbox"></i> Requests for my tools
+                                    {% pending_requests_count user as pending_count %}
+                                    {% if pending_count %}<span class="badge rounded-pill text-bg-danger ms-1">{{ pending_count }}</span>{% endif %}
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'favourites' %}">
+                                    <i class="bi bi-heart"></i> My favourites
                                 </a>
                             </li>
                             <li>
