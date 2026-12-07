@@ -1,0 +1,11 @@
+{% if loan.status == 'pending' %}
+    <span class="badge text-bg-warning">Pending</span>
+{% elif loan.status == 'approved' %}
+    <span class="badge text-bg-success">Approved</span>
+{% elif loan.status == 'declined' %}
+    <span class="badge text-bg-danger">Declined</span>
+{% elif loan.status == 'returned' %}
+    <span class="badge text-bg-info">Returned</span>
+{% else %}
+    <span class="badge text-bg-secondary">{{ loan.get_status_display }}</span>
+{% endif %}

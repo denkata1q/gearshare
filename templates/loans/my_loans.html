@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}My loans{% endblock %}
+
+{% block content %}
+    <h1 class="h3 mb-4"><i class="bi bi-bag-check"></i> My loans</h1>
+
+    {% if loans %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                <tr>
+                    <th>Tool</th>
+                    <th class="d-none d-md-table-cell">Owner</th>
+                    <th>Dates</th>
+                    <th>Status</th>
+                    <th class="text-end"></th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for loan in loans %}
+                    <tr>
+                        <td><a href="{{ loan.item.get_absolute_url }}">{{ loan.item.title }}</a></td>
+                        <td class="d-none d-md-table-cell">{{ loan.item.owner.username }}</td>
+                        <td class="text-nowrap">{{ loan.start_date|date:"d M" }} – {{ loan.end_date|date:"d M Y" }}</td>
+                        <td>{% include 'partials/_loan_status_badge.html' %}</td>
+                        <td class="text-end"><a href="{{ loan.get_absolute_url }}" class="btn btn-sm btn-outline-primary">Open</a></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% include 'partials/_pagination.html' %}
+    {% else %}
+        <div class="text-center text-muted py-5">
+            <i class="bi bi-bag display-4 d-block mb-2"></i>
+            You haven't borrowed anything yet. <a href="{% url 'item-list' %}">Browse tools</a>.
+        </div>
+    {% endif %}
+{% endblock %}

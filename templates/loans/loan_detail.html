@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Loan request{% endblock %}
+
+{% block content %}
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            {% if is_owner %}
+                <li class="breadcrumb-item"><a href="{% url 'incoming-loans' %}">Incoming requests</a></li>
+            {% else %}
+                <li class="breadcrumb-item"><a href="{% url 'my-loans' %}">My loans</a></li>
+            {% endif %}
+            <li class="breadcrumb-item active" aria-current="page">{{ loan.item.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h1 class="h3 mb-0">
+                            <a href="{{ loan.item.get_absolute_url }}" class="text-decoration-none">{{ loan.item.title }}</a>
+                        </h1>
+                        <span class="fs-5">{% include 'partials/_loan_status_badge.html' %}</span>
+                    </div>
+
+                    <dl class="row">
+                        <dt class="col-sm-4">Borrower</dt>
+                        <dd class="col-sm-8">
+                            <a href="{% url 'profile-detail' loan.borrower.username %}">{{ loan.borrower.username }}</a>
+                        </dd>
+
+                        <dt class="col-sm-4">Owner</dt>
+                        <dd class="col-sm-8">
+                            <a href="{% url 'profile-detail' loan.item.owner.username %}">{{ loan.item.owner.username }}</a>
+                        </dd>
+
+                        <dt class="col-sm-4">Dates</dt>
+                        <dd class="col-sm-8">
+                            {{ loan.start_date|date:"d M Y" }} – {{ loan.end_date|date:"d M Y" }}
+                            <span class="text-muted">({{ loan.duration_days }} day{{ loan.duration_days|pluralize }})</span>
+                        </dd>
+
+                        <dt class="col-sm-4">Deposit</dt>
+                        <dd class="col-sm-8">{{ loan.item.deposit }} €</dd>
+
+                        <dt class="col-sm-4">Requested</dt>
+                        <dd class="col-sm-8">{{ loan.created_at|date:"d M Y, H:i" }}</dd>
+                    </dl>
+
+                    {% if loan.message %}
+                        <h2 class="h6">Message from {{ loan.borrower.username }}</h2>
+                        <blockquote class="border-start border-3 ps-3 text-muted">{{ loan.message|linebreaksbr }}</blockquote>
+                    {% endif %}
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        {% if is_owner %}
+                            {% if loan.status == 'pending' %}
+                                <form method="post" action="{% url 'loan-action' loan.pk 'approve' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-success"><i class="bi bi-check-lg"></i> Approve</button>
+                                </form>
+                                <form method="post" action="{% url 'loan-action' loan.pk 'decline' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-outline-danger"><i class="bi bi-x-lg"></i> Decline</button>
+                                </form>
+                            {% elif loan.status == 'approved' %}
+                                <form method="post" action="{% url 'loan-action' loan.pk 'return' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-info"><i class="bi bi-box-arrow-in-left"></i> Mark as returned</button>
+                                </form>
+                            {% endif %}
+                        {% endif %}
+
+                        {% if is_borrower %}
+                            {% if loan.status == 'pending' %}
+                                <a href="{% url 'loan-edit' loan.pk %}" class="btn btn-outline-primary">
+                                    <i class="bi bi-calendar-range"></i> Change dates
+                                </a>
+                            {% endif %}
+                            {% if loan.status == 'pending' or loan.status == 'approved' %}
+                                <a href="{% url 'loan-cancel' loan.pk %}" class="btn btn-outline-danger">
+                                    <i class="bi bi-x-circle"></i> Cancel request
+                                </a>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

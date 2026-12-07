@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% if object %}Change dates{% else %}Borrow {{ item.title }}{% endif %}{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    {% if object %}
+                        <h1 class="h3 mb-1"><i class="bi bi-calendar-range"></i> Change dates</h1>
+                        <p class="text-muted mb-4">
+                            For <a href="{{ object.item.get_absolute_url }}">{{ object.item.title }}</a>
+                            · you can change it while the request is pending.
+                        </p>
+                    {% else %}
+                        <h1 class="h3 mb-1"><i class="bi bi-calendar-plus"></i> Borrow "{{ item.title }}"</h1>
+                        <p class="text-muted mb-4">
+                            Owner: <a href="{% url 'profile-detail' item.owner.username %}">{{ item.owner.username }}</a>
+                            · Deposit: {{ item.deposit }} €
+                        </p>
+                    {% endif %}
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                {% if object %}Save dates{% else %}Send request{% endif %}
+                            </button>
+                            <a href="{% if object %}{{ object.get_absolute_url }}{% else %}{{ item.get_absolute_url }}{% endif %}"
+                               class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

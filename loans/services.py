@@ -1,0 +1,48 @@
+from django.core.exceptions import ValidationError
+
+class LoanActionError(Exception):
+    pass
+class LoanService:
+    @staticmethod
+    def _require_owner(loan, user):
+        if loan.item.owner != user:
+            raise LoanActionError('Only owner can perform this action')
+
+    @staticmethod
+    def _require_status(loan,*allowed):
+        if loan.status not in allowed:
+            raise LoanActionError(f'This request is already {loan.get_status_display().lower()}.')
+
+    @classmethod
+    def approve(cls, loan, user):
+        cls._require_owner(loan, user)
+        cls._require_status(loan, 'pending')
+        loan.status = 'approved'
+        try:
+            loan.full_clean()
+        except ValidationError as error:
+            raise LoanActionError(' '.join(error.messages))
+        loan.save(update_fields=['status','updated_at'])
+
+    @classmethod
+    def decline(cls, loan, user):
+        cls._require_owner(loan, user)
+        cls._require_status(loan, 'pending')
+        loan.status = 'declined'
+        loan.save(update_fields=['status','updated_at'])
+
+    @classmethod
+    def mark_returned(cls, loan, user):
+        cls._require_owner(loan, user)
+        cls._require_status(loan, 'approved')
+        loan.status = 'returned'
+        loan.save(update_fields=['status','updated_at'])
+
+    @classmethod
+    def cancel(cls, loan, user):
+        if loan.borrower != user:
+            raise LoanActionError('Only the borrower can cancel this request.')
+        cls._require_status(loan, 'pending','approved')
+        loan.status = 'cancelled'
+        loan.save(update_fields=['status','updated_at'])
+

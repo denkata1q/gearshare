@@ -1,6 +1,8 @@
 from django.db import models
 from django.core.exceptions import ValidationError
 from django.db.models import Q, F
+from django.urls import reverse
+
 from loans.validators import validate_not_in_past
 from django.conf import settings
 from catalog.models import Item
@@ -35,6 +37,13 @@ class LoanRequest(TimeStampedModel):
 
     def __str__(self):
         return f'{self.borrower} → {self.item} ({self.start_date}–{self.end_date})'
+
+    def get_absolute_url(self):
+        return reverse('loan-detail', kwargs={'pk': self.pk})
+
+    @property
+    def duration_days(self):
+        return (self.end_date - self.start_date).days + 1
 
     def clean(self):
         super().clean()

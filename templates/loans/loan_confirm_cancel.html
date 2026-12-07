@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Cancel request{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card border-danger shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h3 text-danger mb-3"><i class="bi bi-exclamation-triangle"></i> Cancel this request?</h1>
+                    <p>
+                        You are about to cancel borrowing <strong>{{ loan.item.title }}</strong>
+                        from {{ loan.start_date|date:"d M" }} to {{ loan.end_date|date:"d M Y" }}.
+                        The owner will see it as cancelled.
+                    </p>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-danger">Yes, cancel it</button>
+                            <a href="{{ loan.get_absolute_url }}" class="btn btn-outline-secondary">Keep it</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

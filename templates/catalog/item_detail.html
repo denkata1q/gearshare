@@ -64,6 +64,18 @@
             <h2 class="h5 mt-4">Description</h2>
             <p>{{ item.description|linebreaksbr }}</p>
 
+            {% if item.is_available %}
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'login' %}?next={{ request.path|urlencode }}" class="btn btn-primary mt-2">
+                        <i class="bi bi-box-arrow-in-right"></i> Log in to borrow
+                    </a>
+                {% elif user != item.owner %}
+                    <a href="{% url 'loan-create' item.pk %}" class="btn btn-primary mt-2">
+                        <i class="bi bi-calendar-plus"></i> Request to borrow
+                    </a>
+                {% endif %}
+            {% endif %}
+
             {% if can_manage %}
                 <div class="d-flex gap-2 mt-4">
                     <a href="{% url 'item-edit' item.pk %}" class="btn btn-outline-primary">
