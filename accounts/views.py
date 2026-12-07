@@ -51,7 +51,7 @@ class ProfileDetailView(DetailView):
         context = super().get_context_data(**kwargs)
         items=self.object.items.all()
         context['items_count'] = items.count()
-        context['available_items'] = items.filter(is_available=True)[:5]
+        context['available_items'] = items.available()[:5]
         return context
 
 class ProfileEditView(LoginRequiredMixin,SuccessMessageMixin, UpdateView):

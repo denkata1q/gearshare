@@ -11,21 +11,18 @@ from common.models import TimeStampedModel
 
 # Create your models here.
 class LoanRequest(TimeStampedModel):
+    class Status(models.TextChoices):
+        PENDING = 'pending', 'Pending'
+        APPROVED = 'approved', 'Approved'
+        DECLINED = 'declined', 'Declined'
+        RETURNED = 'returned', 'Returned'
+        CANCELLED = 'cancelled', 'Cancelled'
+
     item = models.ForeignKey(Item, on_delete=models.CASCADE, related_name='loans')
     borrower = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='loans')
     start_date = models.DateField(validators=[validate_not_in_past])
     end_date = models.DateField()
-    status = models.CharField(
-        max_length=10,
-        choices=[
-            ('pending', 'Pending'),
-            ('approved', 'Approved'),
-            ('declined', 'Declined'),
-            ('returned', 'Returned'),
-            ('cancelled', 'Cancelled'),
-        ],
-        default='pending'
-    )
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
     message = models.TextField(max_length=500, blank=True)
 
     class Meta:
@@ -53,7 +50,7 @@ class LoanRequest(TimeStampedModel):
             raise ValidationError('You cannot borrow your own item.')
         if self.item_id and self.start_date and self.end_date:
             overlapping = LoanRequest.objects.filter(item_id=self.item_id,
-                                                     status='approved',
+                                                     status=self.Status.APPROVED,
                                                      start_date__lte=self.end_date,
                                                      end_date__gte=self.start_date).exclude(pk=self.pk)
 

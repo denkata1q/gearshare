@@ -53,6 +53,8 @@ tool is returned.
 - **Favourites:** save tools with the heart button and see them on “My favourites”
 - **Profile:** edit name, phone, city, bio and avatar (username and email are read-only)
 - Every delete/cancel action has a **confirmation page**
+- Tools show **Available / On loan / Unavailable**, and the tool page lists its booked dates
+- **Login protection:** 5 wrong passwords lock that username for 30 minutes
 
 ### Roles and permissions
 | Group | Who | Can do |
@@ -153,6 +155,7 @@ LoanRequest 1───1 Review *───1 AppUser (author)
 | pillow | image uploads |
 | python-decouple | settings from `.env` |
 | dj-database-url | database config from `DATABASE_URL` in production |
+| django-axes | locks a login after 5 wrong passwords (30 minutes) |
 | whitenoise | serving static files in production |
 | gunicorn | production web server |
 
@@ -274,7 +277,7 @@ Base URL: `/api/` · Interactive docs: `/api/docs/` · Schema: `/api/schema/`
 python manage.py test
 ```
 
-17 tests cover models (date rules, own item, overlapping loans, on-loan status), forms (duplicate email),
+18 tests cover models (date rules, own item, overlapping loans, on-loan status), forms (duplicate email), login lockout,
 views and permissions (login redirect, owner/moderator rights, review rules), the API,
 the `stars` template filter, the user signal and groups, and the Celery email task.
 

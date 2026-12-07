@@ -1,6 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.db.models import Q, Avg
+from django.db.models import Avg
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from reviews.models import Review
@@ -23,10 +23,7 @@ class ItemListView(ListView):
         queryset = Item.objects.select_related('owner', 'category')
         query = self.request.GET.get('q', '').strip()
         if query:
-            queryset = queryset.filter(Q(title__icontains=query)
-                                       | Q(description__icontains=query)
-                                       | Q(category__name__icontains=query)
-                                       | Q(tags__name__icontains=query)).distinct()
+            queryset = queryset.search(query)
         return queryset
 
 
@@ -37,7 +34,7 @@ class MyItemListView(LoginRequiredMixin, ListView):
     paginate_by = 10
 
     def get_queryset(self):
-        return Item.objects.filter(owner=self.request.user).select_related('category')
+        return Item.objects.owned_by(self.request.user).select_related('category')
 
 
 class ItemDetailView(DetailView):

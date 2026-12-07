@@ -1,6 +1,7 @@
 
 
 from django.db import models
+from django.db.models import Q
 from common.models import TimeStampedModel
 from django.conf import settings
 from django.core.validators import MinLengthValidator, MinValueValidator
@@ -37,18 +38,31 @@ class Tag(models.Model):
         return self.name
 
 
+class ItemQuerySet(models.QuerySet):
+    def available(self):
+        return self.filter(is_available=True)
+
+    def owned_by(self, user):
+        return self.filter(owner=user)
+
+    def search(self, query):
+        return self.filter(Q(title__icontains=query)
+                           | Q(description__icontains=query)
+                           | Q(category__name__icontains=query)
+                           | Q(tags__name__icontains=query)).distinct()
+
+
 class Item(TimeStampedModel):
+    class Condition(models.TextChoices):
+        NEW = 'new', 'New'
+        GOOD = 'good', 'Good'
+        USED = 'used', 'Used'
+        WORN = 'worn', 'Worn'
+
     title = models.CharField(max_length=100,
         validators=[MinLengthValidator(3,'Title must be at least 3 characters long.')])
     description = models.TextField()
-    condition = models.CharField(
-        max_length=10,
-        choices=[
-            ('new', 'New'),
-            ('good', 'Good'),
-            ('used', 'Used'),
-            ('worn', 'Worn'),
-        ])
+    condition = models.CharField(max_length=10, choices=Condition.choices)
     deposit = models.DecimalField(max_digits=7, decimal_places=2,
                            validators=[MinValueValidator(0,'Deposit cannot be negative.')],)
     image = models.ImageField(upload_to='items/', blank=True,
@@ -57,6 +71,8 @@ class Item(TimeStampedModel):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='items')
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name='items')
     tags = models.ManyToManyField(Tag, blank=True, related_name='items')
+
+    objects = ItemQuerySet.as_manager()
 
     class Meta:
         ordering = ['-created_at']
