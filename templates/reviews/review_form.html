@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% if object %}Edit review{% else %}Review {{ loan.item.title }}{% endif %}{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    {% if object %}
+                        <h1 class="h3 mb-1"><i class="bi bi-pencil-square"></i> Edit your review</h1>
+                        <p class="text-muted mb-4">
+                            For <a href="{{ object.loan.item.get_absolute_url }}">{{ object.loan.item.title }}</a>
+                        </p>
+                    {% else %}
+                        <h1 class="h3 mb-1"><i class="bi bi-star"></i> How was "{{ loan.item.title }}"?</h1>
+                        <p class="text-muted mb-4">
+                            Borrowed from <a href="{% url 'profile-detail' loan.item.owner.username %}">{{ loan.item.owner.username }}</a>
+                            · {{ loan.start_date|date:"d M" }} – {{ loan.end_date|date:"d M Y" }}
+                        </p>
+                    {% endif %}
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                {% if object %}Save changes{% else %}Post review{% endif %}
+                            </button>
+                            <a href="{% if object %}{{ object.get_absolute_url }}{% else %}{{ loan.get_absolute_url }}{% endif %}"
+                               class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

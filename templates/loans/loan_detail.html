@@ -84,6 +84,17 @@
                                     <i class="bi bi-x-circle"></i> Cancel request
                                 </a>
                             {% endif %}
+                            {% if loan.status == 'returned' %}
+                                {% if loan.review %}
+                                    <a href="{% url 'review-edit' loan.review.pk %}" class="btn btn-outline-warning">
+                                        <i class="bi bi-pencil-square"></i> Edit your review
+                                    </a>
+                                {% else %}
+                                    <a href="{% url 'review-create' loan.pk %}" class="btn btn-warning">
+                                        <i class="bi bi-star"></i> Leave a review
+                                    </a>
+                                {% endif %}
+                            {% endif %}
                         {% endif %}
                     </div>
                 </div>

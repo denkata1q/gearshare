@@ -49,6 +49,16 @@
                     {% endif %}
                 </dd>
 
+                <dt class="col-sm-4">Rating</dt>
+                <dd class="col-sm-8">
+                    {% if average_rating %}
+                        {% include 'partials/_star_rating.html' with rating=average_rating|floatformat:0|add:0 %}
+                        <span class="text-muted">{{ average_rating|floatformat:1 }} ({{ reviews|length }} review{{ reviews|length|pluralize }})</span>
+                    {% else %}
+                        <span class="text-muted">No reviews yet</span>
+                    {% endif %}
+                </dd>
+
                 <dt class="col-sm-4">Listed</dt>
                 <dd class="col-sm-8">{{ item.created_at|date:"d M Y" }}</dd>
             </dl>
@@ -88,4 +98,13 @@
             {% endif %}
         </div>
     </div>
+
+    <section class="mt-5">
+        <h2 class="h4 mb-3"><i class="bi bi-chat-square-text"></i> Reviews</h2>
+        {% for review in reviews %}
+            {% include 'partials/_review_card.html' %}
+        {% empty %}
+            <p class="text-muted">Nobody has reviewed this tool yet.</p>
+        {% endfor %}
+    </section>
 {% endblock %}

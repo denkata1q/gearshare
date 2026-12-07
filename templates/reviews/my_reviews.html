@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}My reviews{% endblock %}
+
+{% block content %}
+    <h1 class="h3 mb-4"><i class="bi bi-star-half"></i> My reviews</h1>
+
+    {% if reviews %}
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                {% for review in reviews %}
+                    {% include 'partials/_review_card.html' with show_item=True %}
+                {% endfor %}
+                {% include 'partials/_pagination.html' %}
+            </div>
+        </div>
+    {% else %}
+        <div class="text-center text-muted py-5">
+            <i class="bi bi-star display-4 d-block mb-2"></i>
+            No reviews yet. You can review a tool after it has been returned.
+        </div>
+    {% endif %}
+{% endblock %}

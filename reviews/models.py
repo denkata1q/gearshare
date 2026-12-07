@@ -4,6 +4,7 @@ from django.db.models import Q
 from django.conf import settings
 from common.models import TimeStampedModel
 from loans.models import LoanRequest
+from django.core.exceptions import ValidationError
 
 
 # Create your models here.
@@ -28,3 +29,14 @@ class Review(TimeStampedModel):
 
     def __str__(self):
         return f'{self.rating}/5 by {self.author} on {self.loan.item}'
+
+    def get_absolute_url(self):
+        return self.loan.item.get_absolute_url()
+
+    def clean(self):
+        super().clean()
+        if self.loan_id and self.author_id:
+            if self.loan.borrower_id != self.author_id:
+                raise ValidationError('Only the borrower can review this loan.')
+            if self.loan.status != 'returned':
+                raise ValidationError('You can review a tool only after it has been returned.')

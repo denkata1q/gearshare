@@ -1,9 +1,9 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.db.models import Q
+from django.db.models import Q,Avg
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
-
+from reviews.models import Review
 from catalog.forms import ItemCreateForm, ItemEditForm, ItemDeleteForm
 from catalog.models import Item
 from common.mixins import OwnerOrModeratorRequiredMixin, is_moderator
@@ -41,12 +41,16 @@ class ItemDetailView(DetailView):
     queryset = Item.objects.select_related('owner__profile', 'category').prefetch_related('tags')
 
     def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
+        context=super().get_context_data(**kwargs)
         user = self.request.user
-        context['can_manage'] = user.is_authenticated and (
-            self.object.owner == user or is_moderator(user)
-        )
+        user_is_moderator = user.is_authenticated and is_moderator(user)
+        reviews=Review.objects.filter(loan__item=self.object).select_related('author')
+        context['can_manage']=user.is_authenticated and (self.object.owner ==user or user_is_moderator)
+        context['user_is_moderator']=user_is_moderator
+        context['reviews']=reviews
+        context['average_rating'] = reviews.aggregate(avg=Avg('rating'))['avg']
         return context
+
 class ItemCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
     form_class = ItemCreateForm
     template_name = 'catalog/item_form.html'
