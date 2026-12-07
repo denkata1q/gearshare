@@ -23,3 +23,14 @@ class UserSetupTest(TestCase):
         self.assertFalse(form.is_valid())
         self.assertIn('email', form.errors)
 
+
+    def test_login_is_locked_after_five_wrong_passwords(self):
+        from django.urls import reverse
+
+        UserModel.objects.create_user('ivan', 'ivan@test.com', 'StrongPass123!')
+        for _ in range(5):
+            self.client.post(reverse('login'), {'username': 'ivan', 'password': 'wrong'})
+        response = self.client.post(reverse('login'), {'username': 'ivan', 'password': 'StrongPass123!'})
+
+        self.assertEqual(response.status_code, 429)
+        self.assertContains(response, 'Too many failed logins', status_code=429)
