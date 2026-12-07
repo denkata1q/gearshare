@@ -18,7 +18,7 @@ class ItemAdmin(admin.ModelAdmin):
     list_filter = ('category', 'condition', 'is_available', 'tags')
     search_fields = ('title', 'description', 'owner__username')
     list_editable = ('is_available',)
-    filter_horizontal = ('tags', 'favourite_by')
+    filter_horizontal = ('tags',)
     list_select_related = ('owner', 'category')
     readonly_fields = ('created_at', 'updated_at')
     date_hierarchy = 'created_at'

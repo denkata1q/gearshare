@@ -1,7 +1,6 @@
 
 
 from django.db import models
-from django.db.models import DecimalField
 from common.models import TimeStampedModel
 from django.conf import settings
 from django.core.validators import MinLengthValidator, MinValueValidator
@@ -57,7 +56,6 @@ class Item(TimeStampedModel):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='items')
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name='items')
     tags = models.ManyToManyField(Tag, blank=True, related_name='items')
-    favourite_by = models.ManyToManyField(settings.AUTH_USER_MODEL, blank=True, related_name='favourite_items')
 
     class Meta:
         ordering = ['-created_at']
