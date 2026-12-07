@@ -77,11 +77,11 @@ Non-owners get **403** when they try to edit someone else's content.
 
 Use these on the live site to try every role:
 
-| Role | Username | Password |
-|---|---|---|
-| Member | `maria` | `DEMO_PASSWORD_HERE` |
-| Moderator (staff) | `moderator` | `DEMO_PASSWORD_HERE` |
-| Admin | `admin` | `DEMO_PASSWORD_HERE` |
+| Role | Username | Password      |
+|---|---|---------------|
+| Member | `maria` | `123maria123` |
+| Moderator (staff) | `moderator` | `123mod123`   |
+| Admin | `admin` | `admin`       |
 
 You can also register a new account at any time – it is added to the **Members** group automatically.
 
