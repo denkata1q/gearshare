@@ -1,3 +1,5 @@
+from http.client import responses
+
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
@@ -5,7 +7,8 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect
 from django.views import View
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
-
+from django.db import transaction
+from loans.tasks import notify_owner_new_request
 from catalog.models import Item
 from loans.forms import LoanRequestForm
 from loans.mixins import LoanParticipantRequiredMixin, LoanBorrowerRequiredMixin
@@ -29,6 +32,12 @@ class LoanCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
         context=super().get_context_data(**kwargs)
         context['item']=self.item
         return context
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        loan_id = self.object.pk
+        transaction.on_commit(lambda: notify_owner_new_request.delay(loan_id))
+        return response
 
 class LoanDetailView(LoanParticipantRequiredMixin, DetailView):
     template_name = 'loans/loan_detail.html'
@@ -99,6 +108,3 @@ class IncomingLoansView(LoginRequiredMixin, ListView):
         if status in ('pending','approved'):
             queryset = queryset.filter(status=status)
         return queryset
-
-
-

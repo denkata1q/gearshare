@@ -1,4 +1,6 @@
 from django.core.exceptions import ValidationError
+from django.db import transaction
+from loans.tasks import notify_borrower_status_change
 
 class LoanActionError(Exception):
     pass
@@ -23,6 +25,7 @@ class LoanService:
         except ValidationError as error:
             raise LoanActionError(' '.join(error.messages))
         loan.save(update_fields=['status','updated_at'])
+        transaction.on_commit(lambda: notify_borrower_status_change.delay(loan.pk))
 
     @classmethod
     def decline(cls, loan, user):
@@ -30,6 +33,7 @@ class LoanService:
         cls._require_status(loan, 'pending')
         loan.status = 'declined'
         loan.save(update_fields=['status','updated_at'])
+        transaction.on_commit(lambda: notify_borrower_status_change.delay(loan.pk))
 
     @classmethod
     def mark_returned(cls, loan, user):
