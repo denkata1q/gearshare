@@ -46,3 +46,16 @@ class ItemViewTests(TestCase):
         self.client.post(reverse('item-delete', kwargs={'pk': self.item.pk}))
         self.assertFalse(Item.objects.filter(pk=self.item.pk).exists())
 
+
+    def test_item_with_approved_loan_today_shows_on_loan(self):
+        from django.utils import timezone
+        from loans.models import LoanRequest
+
+        today = timezone.localdate()
+        LoanRequest.objects.create(item=self.item, borrower=self.other,
+                                   start_date=today, end_date=today, status='approved')
+        response = self.client.get(self.item.get_absolute_url())
+
+        self.assertTrue(self.item.is_on_loan)
+        self.assertContains(response, 'On loan')
+        self.assertContains(response, 'Booked dates')

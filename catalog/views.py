@@ -54,6 +54,7 @@ class ItemDetailView(DetailView):
         context['user_is_moderator'] = user_is_moderator
         context['reviews'] = reviews
         context['average_rating'] = reviews.aggregate(avg=Avg('rating'))['avg']
+        context['bookings'] = self.object.upcoming_bookings()
         context['is_favourite'] = user.is_authenticated and user.favourites.filter(pk=self.object.pk).exists()
         return context
 

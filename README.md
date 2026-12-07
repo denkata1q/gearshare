@@ -274,7 +274,7 @@ Base URL: `/api/` · Interactive docs: `/api/docs/` · Schema: `/api/schema/`
 python manage.py test
 ```
 
-16 tests cover models (date rules, own item, overlapping loans), forms (duplicate email),
+17 tests cover models (date rules, own item, overlapping loans, on-loan status), forms (duplicate email),
 views and permissions (login redirect, owner/moderator rights, review rules), the API,
 the `stars` template filter, the user signal and groups, and the Celery email task.
 

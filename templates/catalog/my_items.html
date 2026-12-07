@@ -26,10 +26,12 @@
                         <td><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></td>
                         <td class="d-none d-md-table-cell">{{ item.category.name }}</td>
                         <td>
-                            {% if item.is_available %}
-                                <span class="badge text-bg-success">Available</span>
-                            {% else %}
+                            {% if not item.is_available %}
                                 <span class="badge text-bg-secondary">Unavailable</span>
+                            {% elif item.is_on_loan %}
+                                <span class="badge text-bg-warning">On loan</span>
+                            {% else %}
+                                <span class="badge text-bg-success">Available</span>
                             {% endif %}
                         </td>
                         <td class="d-none d-md-table-cell">{{ item.created_at|date:"d M Y" }}</td>

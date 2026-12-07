@@ -5,6 +5,7 @@ from common.models import TimeStampedModel
 from django.conf import settings
 from django.core.validators import MinLengthValidator, MinValueValidator
 from django.urls import reverse
+from django.utils import timezone
 from catalog.validators import validate_image_size
 
 
@@ -67,3 +68,11 @@ class Item(TimeStampedModel):
 
     def get_absolute_url(self):
         return reverse('item-detail', kwargs={'pk': self.pk})
+
+    def upcoming_bookings(self):
+        return self.loans.filter(status='approved', end_date__gte=timezone.localdate()).order_by('start_date')
+
+    @property
+    def is_on_loan(self):
+        today = timezone.localdate()
+        return self.loans.filter(status='approved', start_date__lte=today, end_date__gte=today).exists()
