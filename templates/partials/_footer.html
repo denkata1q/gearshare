@@ -1,9 +1,54 @@
-<footer class="bg-dark text-light py-3 mt-auto">
-    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
-        <span>&copy; {% now "Y" %} GearShare – borrow tools from your neighbours</span>
-        <span class="small">
-            <a href="/api/docs/" class="link-light link-opacity-75 text-decoration-none me-3"><i class="bi bi-braces"></i> API docs</a>
-            <span class="text-secondary">Django exam project</span>
-        </span>
+<footer class="gs-footer mt-auto">
+    <div class="hazard-tape" aria-hidden="true"></div>
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <a href="{% url 'home' %}" class="d-inline-flex align-items-center gap-2 mb-3 fs-5 fw-bold text-white">
+                    <span class="brand-mark"><i class="bi bi-tools"></i></span>
+                    <span>Gear<span class="brand-share">Share</span></span>
+                </a>
+                <p class="mb-0 small">
+                    Why buy a drill you'll use twice a year? Borrow tools from people on your street,
+                    lend out the ones gathering dust, and keep the shed tidy.
+                </p>
+            </div>
+            <div class="col-6 col-lg-2 offset-lg-1">
+                <h2>Explore</h2>
+                <ul class="small">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'item-list' %}">Browse tools</a></li>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'item-create' %}">Lend a tool</a></li>
+                    {% else %}
+                        <li><a href="{% url 'register' %}">Join free</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h2>Your shed</h2>
+                <ul class="small">
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'my-loans' %}">My loans</a></li>
+                        <li><a href="{% url 'incoming-loans' %}">Requests</a></li>
+                        <li><a href="{% url 'favourites' %}">Favourites</a></li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}">Log in</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h2>Developers</h2>
+                <ul class="small">
+                    <li><a href="/api/docs/"><i class="bi bi-braces"></i> API docs</a></li>
+                    <li><a href="/api/items/">JSON API</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container py-3 d-flex flex-column flex-md-row justify-content-between gap-2">
+            <span>&copy; {% now "Y" %} GearShare – borrow tools from your neighbours</span>
+            <span class="text-white-50">Django exam project</span>
+        </div>
     </div>
 </footer>

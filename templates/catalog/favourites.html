@@ -3,7 +3,7 @@
 {% block title %}My favourites{% endblock %}
 
 {% block content %}
-    <h1 class="h3 mb-4"><i class="bi bi-heart"></i> My favourites</h1>
+    <h1 class="h3 page-title"><i class="bi bi-heart"></i> My favourites</h1>
 
     {% if items %}
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
@@ -13,8 +13,8 @@
         </div>
         {% include 'partials/_pagination.html' %}
     {% else %}
-        <div class="text-center text-muted py-5">
-            <i class="bi bi-heart display-4 d-block mb-2"></i>
+        <div class="empty-state">
+            <i class="bi bi-heart"></i>
             No favourites yet. Tap the heart on any tool to save it here.
             <div class="mt-3"><a href="{% url 'item-list' %}" class="btn btn-outline-primary">Browse tools</a></div>
         </div>

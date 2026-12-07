@@ -3,7 +3,7 @@
 {% block title %}My loans{% endblock %}
 
 {% block content %}
-    <h1 class="h3 mb-4"><i class="bi bi-bag-check"></i> My loans</h1>
+    <h1 class="h3 page-title"><i class="bi bi-bag-check"></i> My loans</h1>
 
     {% if loans %}
         <div class="table-responsive">
@@ -32,8 +32,8 @@
         </div>
         {% include 'partials/_pagination.html' %}
     {% else %}
-        <div class="text-center text-muted py-5">
-            <i class="bi bi-bag display-4 d-block mb-2"></i>
+        <div class="empty-state">
+            <i class="bi bi-bag"></i>
             You haven't borrowed anything yet. <a href="{% url 'item-list' %}">Browse tools</a>.
         </div>
     {% endif %}

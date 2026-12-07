@@ -3,7 +3,7 @@
 {% block title %}My reviews{% endblock %}
 
 {% block content %}
-    <h1 class="h3 mb-4"><i class="bi bi-star-half"></i> My reviews</h1>
+    <h1 class="h3 page-title"><i class="bi bi-star-half"></i> My reviews</h1>
 
     {% if reviews %}
         <div class="row justify-content-center">
@@ -15,8 +15,8 @@
             </div>
         </div>
     {% else %}
-        <div class="text-center text-muted py-5">
-            <i class="bi bi-star display-4 d-block mb-2"></i>
+        <div class="empty-state">
+            <i class="bi bi-star"></i>
             No reviews yet. You can review a tool after it has been returned.
         </div>
     {% endif %}

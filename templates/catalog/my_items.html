@@ -27,11 +27,11 @@
                         <td class="d-none d-md-table-cell">{{ item.category.name }}</td>
                         <td>
                             {% if not item.is_available %}
-                                <span class="badge text-bg-secondary">Unavailable</span>
+                                <span class="status-pill status-unavailable">Unavailable</span>
                             {% elif item.is_on_loan %}
-                                <span class="badge text-bg-warning">On loan</span>
+                                <span class="status-pill status-onloan">On loan</span>
                             {% else %}
-                                <span class="badge text-bg-success">Available</span>
+                                <span class="status-pill status-available">Available</span>
                             {% endif %}
                         </td>
                         <td class="d-none d-md-table-cell">{{ item.created_at|date:"d M Y" }}</td>
@@ -50,8 +50,8 @@
         </div>
         {% include 'partials/_pagination.html' %}
     {% else %}
-        <div class="text-center text-muted py-5">
-            <i class="bi bi-box display-4 d-block mb-2"></i>
+        <div class="empty-state">
+            <i class="bi bi-box"></i>
             You haven't listed any tools yet.
             <a href="{% url 'item-create' %}">Add your first one</a>.
         </div>

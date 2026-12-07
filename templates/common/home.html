@@ -3,11 +3,119 @@
 {% block title %}Home{% endblock %}
 
 {% block content %}
-    <div class="p-5 mb-4 bg-light rounded-3 text-center">
-        <h1 class="display-5 fw-bold"><i class="bi bi-tools"></i> GearShare</h1>
-        <p class="lead">Borrow drills, ladders and tents from people in your neighbourhood instead of buying them.</p>
-        {% if user.is_authenticated %}
-            <p>Welcome back, <strong>{{ user.username }}</strong>!</p>
+    <section class="hero">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="eyebrow">Neighbourhood tool library</span>
+                <h1 class="mb-3">Borrow the drill.<br><span class="hl">Skip the shop.</span></h1>
+                <p class="lead mb-4">
+                    Ladders, lawn mowers, tents and pressure washers – borrowed from people on your street
+                    instead of bought for one weekend job.
+                </p>
+                {% if user.is_authenticated %}
+                    <p class="mb-4 text-white-50">Welcome back, <strong class="text-white">{{ user.username }}</strong>!</p>
+                {% endif %}
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'item-list' %}" class="btn btn-accent btn-lg">
+                        <i class="bi bi-search"></i> Browse tools
+                    </a>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'item-create' %}" class="btn btn-light-outline btn-lg">
+                            <i class="bi bi-plus-circle"></i> Lend a tool
+                        </a>
+                    {% else %}
+                        <a href="{% url 'register' %}" class="btn btn-light-outline btn-lg">
+                            <i class="bi bi-person-plus"></i> Join free
+                        </a>
+                    {% endif %}
+                </div>
+
+                <div class="hero-stats">
+                    <div><strong>{{ items_count }}</strong><span>tool{{ items_count|pluralize }} listed</span></div>
+                    <div><strong>{{ members_count }}</strong><span>neighbour{{ members_count|pluralize }}</span></div>
+                    <div><strong>{{ loans_count }}</strong><span>loan{{ loans_count|pluralize }} made</span></div>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="hero-tools" aria-hidden="true">
+                    <span><i class="bi bi-hammer"></i></span>
+                    <span><i class="bi bi-wrench-adjustable"></i></span>
+                    <span><i class="bi bi-lightning-charge"></i></span>
+                    <span><i class="bi bi-tree"></i></span>
+                    <span><i class="bi bi-tools"></i></span>
+                    <span><i class="bi bi-brush"></i></span>
+                    <span><i class="bi bi-rulers"></i></span>
+                    <span><i class="bi bi-scissors"></i></span>
+                    <span><i class="bi bi-fire"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <div class="section-title">
+            <div>
+                <span class="eyebrow">How it works</span>
+                <h2 class="h3 mb-0">Three steps, no shop queue</h2>
+            </div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+            <div class="col">
+                <div class="step-card">
+                    <span class="step-num">01</span>
+                    <div class="step-icon"><i class="bi bi-search"></i></div>
+                    <h3 class="h5">Find a tool</h3>
+                    <p class="text-muted mb-0">Search by name, category or tag and check the booked dates.</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="step-card">
+                    <span class="step-num">02</span>
+                    <div class="step-icon"><i class="bi bi-calendar-check"></i></div>
+                    <h3 class="h5">Request your dates</h3>
+                    <p class="text-muted mb-0">The owner gets an email and approves or declines your request.</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="step-card">
+                    <span class="step-num">03</span>
+                    <div class="step-icon"><i class="bi bi-star"></i></div>
+                    <h3 class="h5">Return &amp; review</h3>
+                    <p class="text-muted mb-0">Bring it back on time and leave a rating to help the next neighbour.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <div class="section-title">
+            <div>
+                <span class="eyebrow">Fresh on the pegboard</span>
+                <h2 class="h3 mb-0">Latest tools</h2>
+            </div>
+            <a href="{% url 'item-list' %}" class="fw-semibold text-decoration-none">See all <i class="bi bi-arrow-right"></i></a>
+        </div>
+        {% if latest_items %}
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+                {% for item in latest_items %}
+                    <div class="col">{% include 'partials/_item_card.html' %}</div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="bi bi-inboxes"></i>
+                No tools yet – be the first to lend one.
+            </div>
         {% endif %}
-    </div>
+    </section>
+
+    {% if not user.is_authenticated %}
+        <section class="cta-band d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+                <h2 class="h3 mb-1">Got a tool gathering dust?</h2>
+                <p class="mb-0 opacity-75">List it in a minute and help a neighbour finish their job.</p>
+            </div>
+            <a href="{% url 'register' %}" class="btn btn-light btn-lg">Create an account</a>
+        </section>
+    {% endif %}
 {% endblock %}

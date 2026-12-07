@@ -1,8 +1,9 @@
 {% load common_tags %}
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-dark gs-navbar">
     <div class="container">
         <a class="navbar-brand fw-bold" href="{% url 'home' %}">
-            <i class="bi bi-tools"></i> GearShare
+            <span class="brand-mark"><i class="bi bi-tools"></i></span>
+            <span>Gear<span class="brand-share">Share</span></span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#mainNav" aria-controls="mainNav"
@@ -37,7 +38,7 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                            aria-expanded="false">
-                            <i class="bi bi-person-circle"></i> {{ user.username }}
+                            <span class="user-chip">{{ user.username|first }}</span>{{ user.username }}
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li>
@@ -75,7 +76,7 @@
                             </li>
                             <li><hr class="dropdown-divider"></li>
                             {% if user.is_staff %}
-                                <li><a class="dropdown-item" href="{% url 'admin:index' %}">Admin panel</a></li>
+                                <li><a class="dropdown-item" href="{% url 'admin:index' %}"><i class="bi bi-shield-check"></i> Admin panel</a></li>
                                 <li><hr class="dropdown-divider"></li>
                             {% endif %}
                             <li>
@@ -94,10 +95,11 @@
                            href="{% url 'login' %}">Log in</a>
                     </li>
                     <li class="nav-item">
-                        <a class="btn btn-warning btn-sm ms-lg-2 mt-2 mt-lg-0" href="{% url 'register' %}">Register</a>
+                        <a class="btn btn-accent btn-sm ms-lg-2 mt-2 mt-lg-0 px-3" href="{% url 'register' %}"><i class="bi bi-person-plus"></i> Join free</a>
                     </li>
                 {% endif %}
             </ul>
         </div>
     </div>
 </nav>
+<div class="hazard-tape" aria-hidden="true"></div>
